@@ -7,14 +7,17 @@ function useCountUp(target, duration = 2000, start = false) {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (!start) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setCount(target); return; }
+    let frame = 0;
     let startTime = null;
     const step = (ts) => {
       if (!startTime) startTime = ts;
       const progress = Math.min((ts - startTime) / duration, 1);
       setCount(Math.floor(progress * target));
-      if (progress < 1) requestAnimationFrame(step);
+      if (progress < 1) frame = requestAnimationFrame(step);
     };
-    requestAnimationFrame(step);
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
   }, [target, duration, start]);
   return count;
 }
@@ -43,6 +46,7 @@ export default function Hero({ onOpenPitch, onSelectStartup }) {
   const statsRef = useRef(null);
 
   useEffect(() => {
+    if (!("IntersectionObserver" in window)) { setStatsStarted(true); return; }
     const obs = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { setStatsStarted(true); obs.disconnect(); }
     }, { threshold: 0.3 });
