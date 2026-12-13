@@ -324,3 +324,9 @@ img  { max-width: 100%; display: block; }
   .btn-primary, .btn-primary:hover { animation: none !important; }
   .btn, .card-lift { transition: none !important; }
 }
+
+/* Pitch-stage motion: controlled light sweep and directional content reveal. */
+@media(prefers-reduced-motion:no-preference){
+ @media(hover:hover) and (pointer:fine){.card-lift{transition:translate .35s cubic-bezier(.2,.75,.25,1),box-shadow .35s}.card-lift:hover{translate:0 -4px}.btn:not(:disabled):active{scale:.98}}
+ @supports(animation-timeline:view()){.section-title{animation:pitch-editorial-in linear both;animation-timeline:view();animation-range:entry 0% entry 85%}@keyframes pitch-editorial-in{from{opacity:.6;translate:0 14px;clip-path:inset(0 0 14% 0)}to{opacity:1;translate:0 0;clip-path:inset(0)}}}
+}
