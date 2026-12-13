@@ -70,7 +70,7 @@ export function PitchModal({ isOpen, onClose }) {
       }
 
       setSubmitted(true);
-      dispatchAppToast('success', 'Application submitted successfully! Our curation team will review within 48 hours.');
+      dispatchAppToast('success', 'Demo completed. No application was sent to an investor.');
     } catch {
       dispatchAppToast('error', 'Failed to submit application. Your draft has been preserved locally.');
     } finally {
@@ -85,13 +85,13 @@ export function PitchModal({ isOpen, onClose }) {
 
   useEffect(() => {
     const handleEscape = (e) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape' && isOpen && !isSubmitting) {
         onClose();
       }
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, isSubmitting]);
 
   return (
     <AnimatePresence>
@@ -129,9 +129,9 @@ export function PitchModal({ isOpen, onClose }) {
                 <div className="kp-pitch-success-icon">
                   <CheckCircle2 size={48} />
                 </div>
-                <h3>Application Received!</h3>
+                <h3>Demo submission completed</h3>
                 <p>
-                  Thank you for submitting <strong>{formData.startupName}</strong>. Our investor committee is actively reviewing Season 1 decks.
+                  The sample pitch for <strong>{formData.startupName}</strong> has completed the local demo. No application has been transmitted or reviewed.
                 </p>
                 <button className="btn btn-primary" onClick={handleReset}>
                   Done
@@ -140,19 +140,19 @@ export function PitchModal({ isOpen, onClose }) {
             ) : (
               <>
                 <div className="kp-pitch-demo-banner">
-                <span className="text-xs">Testing the pitch workflow?</span>
+                <span className="text-xs">Demo only. Do not enter confidential information. Drafts are stored on this device.</span>
                 <button
                   type="button"
                   className="kp-demo-preset-btn"
                   onClick={() => {
                     const preset = {
                       founderName: 'Aditya Deshmukh',
-                      email: 'aditya@kisanai.in',
+                      email: 'demo@example.com',
                       startupName: 'KisanAI Bharat',
                       sector: 'AgriTech',
                       stage: 'Pre-Seed',
                       city: 'Nashik, Maharashtra',
-                      pitchDeckUrl: 'https://docsend.com/view/kisanai-bharat-deck',
+                      pitchDeckUrl: 'https://example.com/demo-pitch',
                       askAmount: '₹75 Lakhs',
                       summary: 'AI-powered multilingual WhatsApp copilot for smallholder cotton and sugarcane farmers diagnosing crop pests and providing MSP market intelligence.',
                     };
