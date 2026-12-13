@@ -273,3 +273,13 @@
   .stat-divider { display: none; }
   .hero-stats { gap: 18px; }
 }
+
+/* Investor-facing editorial hero with a restrained product preview. */
+.hero{min-height:clamp(560px,85svh,850px);padding-block:clamp(90px,12vw,150px) clamp(48px,7vw,90px)}
+.hero-bg .orb{animation:none;opacity:.32;filter:blur(70px)}
+.hero-title{font-size:clamp(2.8rem,6vw,5.6rem);line-height:1.02;letter-spacing:-.055em;font-weight:650;text-wrap:balance}
+.hero-subtitle{max-width:49ch;line-height:1.7}
+.hero-badge{background:transparent;border-radius:3px;box-shadow:none}
+.pitch-card-mockup{border-radius:12px;box-shadow:0 18px 45px #0002;backdrop-filter:none}
+.mockup-startup-card{border-radius:6px}
+.hero-buttons .btn{border-radius:6px;min-height:48px}
