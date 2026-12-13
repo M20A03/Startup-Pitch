@@ -312,3 +312,15 @@ img  { max-width: 100%; display: block; }
     linear-gradient(90deg, rgba(30,96,213,0.05) 1px, transparent 1px);
 }
 
+
+@media (hover: none), (pointer: coarse) {
+  .btn { min-height: 44px; }
+  .btn-primary, .btn-primary:hover { animation: none; }
+  .btn-ghost { backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+  .card-lift:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .btn-primary, .btn-primary:hover { animation: none !important; }
+  .btn, .card-lift { transition: none !important; }
+}
